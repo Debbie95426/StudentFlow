@@ -1,79 +1,73 @@
 # StudentFlow
 ```mermaid
 classDiagram
-    class Task {
-        -string title
+    class Task{
+        -string taskName
         -string dueDate
         -bool completed
-        +Task(string title, string dueDate)
+
+        +Task(string newName, string newDueDate)
         +markComplete() void
-        +display() void
+        +isCompleted() bool
+        +changeDueDate(string newDueDate) void
+        +getTaskName() string
+        +getDueDate() string
     }
-
-    class Course {
-        -string name
+    class ToDoList{
         -vector~Task~ tasks
-        +Course(string name)
-        +addTask(Task task) void
+        +addTask(string taskName, string dueDate) void
         +displayTasks() void
+        +deleteTask(int index) bool
+        +completeTask(int index) bool
+        +updateTaskDueDate(int index, string newDate) bool
     }
-
-    class TaskManager {
-        -vector~Course~ courses
-        +TaskManager()
-        +addCourse(Course course) void
-        +findCourse(string name) Course*
-        +removeTask(string courseName, string taskTitle) void
-    }
-
-    class StudySession {
-        -string courseName
-        -int duration
-        +StudySession(string courseName, int duration)
-        +setDuration(int minutes) void
-        +display() void
-    }
-
-    class StudentFlowApp {
-        -TaskManager manager
-        -vector~StudySession~ sessions
-        +StudentFlowApp()
-        +run() void
-        +showMenu() void
-        +showProgress() void
-    }
-    class CourseAssignmentTracking{
-        -string assignment
+    class Assignment{
+        -string assignmentName
         -string dueDate
-        +CourseAssignmentTracking()
-        +today()
-        
-    }
-    class TargetGradeCalculator{
-        -string className
-        -int recentGrade
-        -int everypartPercent
-        -int goalGrade 
-        +TargetGradeCalculator()
-        +countGpa()
-    }
-    class todolist{
-        -string taskname
-        -sring dueDate
+        -double realScore
+        -double fullScore
         -bool completed
-        +todolist()
-        +task()
-        +setduedate()
-        +complete()
+        
+        +Assignment(string name, string date, double perfectScore)
+        +getAssignmentName() string
+        +getDueDate() string
+        +updateDueDate(string newDueDate) void
+        +enterRealScore(double newScore) bool
+        +getRealScore() double
+        +getFullScore() double
+        +markComplete() void
+        +isCompleted() bool
     }
+    class Course{
+        -string courseName
+        -string courseNumber
+        -int credit
+        -double score
+        -vector~Assignment~ assignments
 
+        +Course(string name, string number, int courseCredit)
+        +getCourseName() string
+        +getCourseNumber() string
+        +getCredit() int
+        +getScore() double
+        +updateScore(double newScore) void
+        +addAssignment(string name, string date, double perfectScore) void
+        +displayAssignments() void
+        +deleteAssignment(int index) bool
+        +completeAssignment(int index) bool 
+        +updateAssignmentDueDate(int index, string newDate) bool
+        +recordAssignmentScore(int index, double score) bool
+    }
+    class CourseManager{
+        -vector~Course~ courses
         
-        
-        
-        
-
-    Course "1" *-- "0..*" Task
-    TaskManager "1" *-- "0..*" Course
-    StudentFlowApp "1" *-- "1" TaskManager
-    StudentFlowApp "1" *-- "0..*" StudySession
-```
+        +addCourse(string name, string number, int courseCredit) void
+        +displayCourses() void
+        +deleteCourse(int index) bool
+        +getCourse(int index) Course&
+        +getCourseCount() int
+        +getTotalCredits() int
+    }
+    ToDoList "1" *-- "0..*" Task
+    Course "1" *-- "0..*" Assignment
+    CourseManager "1" *-- "0..*" Course
