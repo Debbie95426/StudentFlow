@@ -42,6 +42,30 @@ classDiagram
         +showMenu() void
         +showProgress() void
     }
+     class CourseAssignmentTracking{
+        -string assignment
+        -string dueDate
+        +CourseAssignmentTracking()
+        +today()
+        
+    }
+    class TargetGradeCalculator{
+        -string className
+        -int recentGrade
+        -int everypartPercent
+        -int goalGrade 
+        +TargetGradeCalculator()
+        +countGpa()
+    }
+    class todolist{
+        -string taskname
+        -sring dueDate
+        -bool completed
+        +todolist()
+        +task()
+        +setduedate()
+        +complete()
+    }
 
     Course "1" *-- "0..*" Task
     TaskManager "1" *-- "0..*" Course
