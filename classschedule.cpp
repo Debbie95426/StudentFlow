@@ -22,7 +22,7 @@ int ClassSchedule::getEndTime(){
 }
 
 string ClassSchedule::getLocation(){
-    return location;
+    return position;
 }
 
 bool ClassSchedule::updateDay(int newDay){

@@ -10,7 +10,7 @@ void ToDoList::addTask(string taskName, string dueDate){
 
 void ToDoList::displayTasks(){
     for(int i = 0; i < tasks.size(); i++){
-        cout << tasks[i].getTaskName() << " | " << tasks[i].getDueDate() << " | ";
+        cout << i + 1 << ". " << tasks[i].getTaskName() << " | " << tasks[i].getDueDate() << " | ";
         if(tasks[i].isCompleted() == false){
             cout << "Inconplete" << endl;
         }else{
