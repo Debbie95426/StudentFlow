@@ -82,6 +82,33 @@ classDiagram
         +updateTime(int newBegin, int newEnd) bool
         +updateLocatoin(string newLocation) void
     }
+    class GradeItem {
+    -string name
+    -double weight
+    -double grade
+
+    +GradeItem(string name, double weight, double grade)
+    +getName() string
+    +getWeight() double
+    +getGrade() double
+    +isGraded() bool
+    +setGrade(double newGrade) bool
+}
+
+    class TargetGradeCalculator {
+    -double targetGrade
+    -vector~GradeItem~ gradeItems
+
+    +setTargetGrade(double target) bool
+    +addGradeItem(string name, double weight, double grade) bool
+    +validateWeights() bool
+    +calculateRequiredGrade() double
+    +calculateSpecificGrade(int index, vector~double~ estimatedGrades) double
+    +displayGradeItems() void
+    +displayResult(double requiredGrade) void
+}
+
+    TargetGradeCalculator "1" *-- "0..*" GradeItem
     
     ToDoList "1" *-- "0..*" Task
     Course "1" *-- "0..*" Assignment
