@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "assignment.h"
+#include "classschedule.h"
 class Course{
 private:
     std::string courseName;
@@ -10,6 +11,7 @@ private:
     int credit;
     double score;
     std::vector<Assignment> assignments;
+    std::vector<ClassSchedule> schedules;
 
 public:
     Course(std::string name, std::string number, int courseCredit);
@@ -24,6 +26,18 @@ public:
     bool completeAssignment(int index);
     bool updateAssignmentDueDate(int index, std::string newDate);
     bool recordAssignmentScore(int index, double score);
+    bool addSchedule(int day, int begin, int end, std::string location);
+
+    void displaySchedules();
+    bool deleteSchedule(int index);
+    bool updateScheduleDay(int index, int newDay);
+    bool updateScheduleTime(int index, int newBegin, int newEnd);
+    bool updateScheduleLocation(int index, std::string newLocation);
+
+    int getAssignmentCount();
+    Assignment& getAssignment(int index);
+
+
 
 };
 #endif

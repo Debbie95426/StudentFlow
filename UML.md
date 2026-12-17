@@ -66,6 +66,7 @@ classDiagram
         +getCourse(int index) Course&
         +getCourseCount() int
         +getTotalCredits() int
+        +displayUpcomingDeadlines() void
     }
     class ClassSchedule{
         -int day
@@ -81,6 +82,15 @@ classDiagram
         +updateDay(int newDay) bool
         +updateTime(int newBegin, int newEnd) bool
         +updateLocatoin(string newLocation) void
+        -vector~ClassSchedule~ schedules
+        +addSchedule(int day, int begin, int end, string location) bool
+        +displaySchedules() void
+        +deleteSchedule(int index) bool
+        +updateScheduleDay(int index, int newDay) bool
+        +updateScheduleTime(int index, int newBegin, int newEnd) bool
+        +updateScheduleLocation(int index, string newLocation) bool
+        +getAssignmentCount() int
+        +getAssignment(int index) Assignment&
     }
     class GradeItem {
     -string name
@@ -113,3 +123,4 @@ classDiagram
     ToDoList "1" *-- "0..*" Task
     Course "1" *-- "0..*" Assignment
     CourseManager "1" *-- "0..*" Course
+    Course "1" *-- "0..*" ClassSchedule

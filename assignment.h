@@ -20,6 +20,7 @@ public:
     double getFullScore();
     void markComplete();
     bool isCompleted();
+    
 
 };
 #endif

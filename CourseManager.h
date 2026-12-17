@@ -13,6 +13,7 @@ public:
     Course& getCourse(int index);
     int getCourseCount();
     int getTotalCredits();
+    void displayUpcomingDeadlines();
 
 
 };
